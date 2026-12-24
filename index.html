@@ -49,9 +49,9 @@
   const build = "Build";
   const config = {
     arguments: [],
-    dataUrl: build + "/fb2c3bf972ea177dc7510611509f9a3e.data.unityweb",
+    dataUrl: build + "/2aa031199e5e7a607afb5d6364461cf3.data.unityweb",
     frameworkUrl: build + "/b4b6690867d5ce128acdc27609501496.framework.js.unityweb",
-    codeUrl: build + "/f0bda9f67d02214b323f1cd7cb16746f.wasm.unityweb",
+    codeUrl: build + "/95bc18c3dc57a8ee806eac9e8368e3a4.wasm.unityweb",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "DefaultCompany",
     productName: "NongTrai",
@@ -82,7 +82,7 @@
   if (!window.WebGL2RenderingContext || !document.createElement("canvas").getContext("webgl2")) say("Trình duyệt này không chạy được đồ họa 3D (WebGL 2). Hãy cập nhật trình duyệt, hoặc dùng Chrome, Edge, Firefox bản mới.");
   else {
     const script = document.createElement("script");
-    script.src = build + "/29c3aff3be1e11792f623688cdbcb72c.loader.js";
+    script.src = build + "/2effd2cf523b127d4bfe9b67f37c151e.loader.js";
     script.onerror = () => say("Không tải được game. Kiểm tra mạng rồi tải lại trang.");
     script.onload = () => createUnityInstance(canvas, config, at => { bar.style.width = Math.round(at * 100) + "%"; if (at >= .9) note.textContent = "Đang dựng nông trại, chờ một chút."; })
       .then(game => { window.game = game; wait.style.opacity = 0; setTimeout(() => wait.remove(), 520); canvas.focus(); })
