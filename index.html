@@ -11,7 +11,7 @@
 <link rel="icon" href="TemplateData/bieutuong.svg" type="image/svg+xml">
 <style>
   html, body { margin: 0; height: 100%; background: #6fa34a; overflow: hidden; font-family: "Segoe UI", Roboto, Arial, sans-serif; touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; }
-  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; background: #6fa34a; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; background: #6fa34a; touch-action: none; }
   #cho { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; background: linear-gradient(#a9d8ee 0 46%, #7fb458 46% 100%); transition: opacity .5s; }
   #the { width: min(460px, 100%); background: #fbf6ec; border-radius: 24px; padding: 30px 34px; box-sizing: border-box; color: #33302b; box-shadow: 0 14px 40px rgba(40, 60, 20, .25); }
   #the img { width: 64px; height: 64px; display: block; }
@@ -42,27 +42,28 @@
   const build = "Build";
   const config = {
     arguments: [],
-    dataUrl: build + "/b829a4bf071b9aa86929ac3579b9a544.data.unityweb",
-    frameworkUrl: build + "/102fb36a7c9bb779f558702379545bb9.framework.js.unityweb",
-    codeUrl: build + "/fc42cffccf49aa5a17eae27a154bc750.wasm.unityweb",
+    dataUrl: build + "/872cd6835b996d0f734fc41385847a32.data.unityweb",
+    frameworkUrl: build + "/13f0dfeb5205c02b0b8d036eaa6ceb11.framework.js.unityweb",
+    codeUrl: build + "/22b60276f3523823ea40ecbadecff580.wasm.unityweb",
     streamingAssetsUrl: "StreamingAssets",
     companyName: "DefaultCompany",
     productName: "NongTrai",
     productVersion: "0.1.0",
     showBanner: (text, kind) => { if (kind === "error") say(text); else console.warn(text); },
     autoSyncPersistentDataPath: true,
-    devicePixelRatio: Math.min(window.devicePixelRatio || 1, phone ? 1 : 1.5)
+    // Điện thoại vẽ tối đa khoảng 1080 dòng cho chữ và nút nét; phần cảnh 3D game tự vẽ thấp hơn để giữ tốc độ
+    devicePixelRatio: phone ? Math.max(1, Math.min(window.devicePixelRatio || 1, 1080 / Math.min(screen.width, screen.height))) : Math.min(window.devicePixelRatio || 1, 1.5)
   };
   if (phone) {
     note.textContent = "Đang tải game. Xoay ngang điện thoại để chơi.";
     // Điện thoại: chạm lần đầu thì mở toàn màn hình và giữ hướng ngang, máy nào không cho thì thôi
-    canvas.addEventListener("touchend", () => { const root = document.documentElement; if (!document.fullscreenElement && root.requestFullscreen) root.requestFullscreen({ navigationUI: "hide" }).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape")).catch(() => {}); });
+    window.addEventListener("touchend", e => { if (e.target !== canvas) return; const root = document.documentElement; if (!document.fullscreenElement && root.requestFullscreen) root.requestFullscreen({ navigationUI: "hide" }).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape")).catch(() => {}); }, { capture: true, passive: true });
   }
   canvas.addEventListener("contextmenu", e => e.preventDefault());
   if (!window.WebGL2RenderingContext || !document.createElement("canvas").getContext("webgl2")) say("Trình duyệt này không chạy được đồ họa 3D (WebGL 2). Hãy cập nhật trình duyệt, hoặc dùng Chrome, Edge, Firefox bản mới.");
   else {
     const script = document.createElement("script");
-    script.src = build + "/4e388fe04a2f19b455b2d5742ee55c45.loader.js";
+    script.src = build + "/6530cc6f3324ea519a75c2b71d273a2a.loader.js";
     script.onerror = () => say("Không tải được game. Kiểm tra mạng rồi tải lại trang.");
     script.onload = () => createUnityInstance(canvas, config, at => { bar.style.width = Math.round(at * 100) + "%"; if (at >= .9) note.textContent = "Đang dựng nông trại, chờ một chút."; })
       .then(game => { window.game = game; wait.style.opacity = 0; setTimeout(() => wait.remove(), 520); canvas.focus(); })
